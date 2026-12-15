@@ -321,13 +321,3 @@ Aplikasi Student Registration dirancang untuk menampilkan enam data mahasiswa da
 ## Kesimpulan
 
 Melalui praktikum ini, database SQL Server dapat diintegrasikan dengan aplikasi desktop WPF menggunakan ADO.NET. Penggunaan Model dan Repository membuat struktur kode lebih terorganisasi serta memisahkan proses pengambilan data dari antarmuka aplikasi.
-
----
-
-## Author
-
-**Derryell Josua E Pandiangan**
-
-Informatics Engineering — Institut Teknologi Sepuluh Nopember
-
-Pemrograman Berbasis Kerangka Kerja (PBKK) — 2026
