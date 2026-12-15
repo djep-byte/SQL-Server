@@ -1,0 +1,235 @@
+﻿<Window x:Class="StudentRegistration.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Registration"
+        Height="650" Width="1150"
+        MinHeight="500" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5EFE6"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#E6D5C3"/>
+            <Setter Property="Foreground" Value="#3E2723"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="42"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Foreground" Value="#4E342E"/>
+            <Setter Property="Background" Value="#FFFCF7"/>
+            <Style.Triggers>
+                <Trigger Property="AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#F5EFE6"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EADBCB"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#D7BFA9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#A47148"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#805536"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#5D4037"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="35"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#3E2723">
+            <StackPanel Margin="25,15">
+                <TextBlock Text="Student Registration"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#FFF8EF"/>
+
+                <TextBlock Text="Academic Management System"
+                           FontSize="13"
+                           Foreground="#D7BFA9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="25,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="125"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Summary -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+
+                <Border Background="#FFFCF7"
+                        CornerRadius="12"
+                        Width="250"
+                        HorizontalAlignment="Left"
+                        Padding="15"
+                        BorderBrush="#E6D5C3"
+                        BorderThickness="1">
+
+                    <StackPanel>
+                        <TextBlock Text="Total Students"
+                                   Foreground="#8D6E63"
+                                   FontSize="14"/>
+
+                        <TextBlock x:Name="TotalStudentsText"
+                                   Text="0"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   Foreground="#3E2723"/>
+
+                        <TextBlock Text="Registered students"
+                                   FontSize="11"
+                                   Foreground="#8D6E63"/>
+                    </StackPanel>
+                </Border>
+
+                <Button x:Name="RefreshButton"
+                        Content="Refresh Data"
+                        Width="145"
+                        Height="42"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Student Table -->
+            <Border Grid.Row="1"
+                    Background="#FFFCF7"
+                    CornerRadius="12"
+                    BorderBrush="#E6D5C3"
+                    BorderThickness="1"
+                    Padding="18">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="45"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Student Directory"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#3E2723"/>
+
+                    <DataGrid x:Name="StudentsDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              Background="#FFFCF7"
+                              BorderThickness="0"
+                              RowHeight="42"
+                              AlternationCount="2"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E6D5C3"
+                              HeadersVisibility="Column"
+                              SelectionMode="Single">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn
+                                Header="ID"
+                                Binding="{Binding StudentId}"
+                                Width="50"/>
+
+                            <DataGridTextColumn
+                                Header="NIM"
+                                Binding="{Binding NIM}"
+                                Width="125"/>
+
+                            <DataGridTextColumn
+                                Header="Full Name"
+                                Binding="{Binding Name}"
+                                Width="*"/>
+
+                            <DataGridTextColumn
+                                Header="Program"
+                                Binding="{Binding ProgramName}"
+                                Width="*"/>
+
+                            <DataGridTextColumn
+                                Header="Birth Date"
+                                Binding="{Binding BirthDate, StringFormat=dd/MM/yyyy}"
+                                Width="115"/>
+
+                            <DataGridTextColumn
+                                Header="Address"
+                                Binding="{Binding Address}"
+                                Width="110"/>
+
+                            <DataGridTextColumn
+                                Header="Phone Number"
+                                Binding="{Binding PhoneNumber}"
+                                Width="135"/>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="2"
+                   Text="Student Registration System | PBKK"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="#8D6E63"
+                   FontSize="12"/>
+    </Grid>
+</Window>
